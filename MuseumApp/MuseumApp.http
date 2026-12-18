@@ -1,0 +1,105 @@
+@MuseumApp_HostAddress = https://localhost:7107
+
+### ===== Лаб. 7 — Відвідувачі =====
+GET {{MuseumApp_HostAddress}}/api/visitors/1
+Accept: application/json
+
+###
+GET {{MuseumApp_HostAddress}}/api/visitors
+
+###
+POST {{MuseumApp_HostAddress}}/api/visitors
+Content-Type: application/json
+
+{
+  "name": "Olena",
+  "email": "olena@example.com",
+  "phone": "+380671112233",
+  "registrationDate": "2026-10-16T12:30:00"
+}
+
+### ===== Лаб. 8 — Експонати (галерея) =====
+GET {{MuseumApp_HostAddress}}/api/exhibits
+
+###
+POST {{MuseumApp_HostAddress}}/api/exhibits
+Content-Type: application/json
+
+{
+  "title": "Тестовий експонат",
+  "author": "Автор",
+  "exhibitionPeriod": "01.12.2026 – 28.02.2027",
+  "photoUrl": "https://picsum.photos/seed/museum6/600/450",
+  "tags": ["живопис", "портрет"]
+}
+
+### ===== Виставки =====
+GET {{MuseumApp_HostAddress}}/api/exhibitions
+
+###
+GET {{MuseumApp_HostAddress}}/api/exhibitions/1
+
+###
+POST {{MuseumApp_HostAddress}}/api/exhibitions
+Content-Type: application/json
+
+{
+  "title": "Весняна виставка",
+  "description": "Нова експозиція",
+  "startDate": "2027-03-01",
+  "endDate": "2027-05-31",
+  "capacity": 50,
+  "employeeId": 1
+}
+
+### Додати експонат до виставки (правило: різні періоди для одного експоната)
+POST {{MuseumApp_HostAddress}}/api/exhibitions/6/exhibits
+Content-Type: application/json
+
+{
+  "exhibitId": 1,
+  "hall": "Зала 4",
+  "displayOrder": 1
+}
+
+### Вільні місця на дату
+GET {{MuseumApp_HostAddress}}/api/exhibitions/1/availability?date=2026-10-20
+
+###
+POST {{MuseumApp_HostAddress}}/api/exhibitions/1/status
+Content-Type: application/json
+
+{ "status": "Active" }
+
+### ===== Бронювання =====
+GET {{MuseumApp_HostAddress}}/api/bookings?visitorId=1
+
+###
+POST {{MuseumApp_HostAddress}}/api/bookings
+Content-Type: application/json
+
+{
+  "visitorId": 1,
+  "exhibitionId": 1,
+  "visitDate": "2026-10-25",
+  "visitTime": "12:00:00",
+  "quantity": 3
+}
+
+###
+POST {{MuseumApp_HostAddress}}/api/bookings/1/cancel
+
+### ===== Працівники =====
+GET {{MuseumApp_HostAddress}}/api/employees
+
+###
+POST {{MuseumApp_HostAddress}}/api/employees
+Content-Type: application/json
+
+{
+  "name": "Іван Мельник",
+  "email": "ivan@museum.local",
+  "role": "Manager",
+  "login": "imelnyk",
+  "password": "Secret123!"
+}

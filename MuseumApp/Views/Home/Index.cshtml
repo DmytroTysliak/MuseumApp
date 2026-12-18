@@ -1,0 +1,39 @@
+@{
+    ViewData["Title"] = "Галерея музею";
+}
+
+<header>
+    <h1>Галерея музею</h1>
+    <p>Поточні експонати та час їхніх виставок</p>
+</header>
+
+<section id="gallery" class="gallery" aria-live="polite">
+    <p class="status">Завантаження експонатів…</p>
+</section>
+
+<section class="add">
+    <h2>Додати експонат</h2>
+    <form id="exhibit-form">
+        <label>Назва
+            <input name="title" required />
+        </label>
+        <label>Автор
+            <input name="author" required />
+        </label>
+        <label>Час виставки
+            <input name="period" placeholder="01.12.2026 – 28.02.2027" />
+        </label>
+        <label>Посилання на фото
+            <input name="photo" type="url" placeholder="https://…" />
+        </label>
+        <label>Теги (через кому)
+            <input name="tags" placeholder="живопис, портрет" />
+        </label>
+        <button type="submit">Зберегти експонат</button>
+        <p id="form-message" role="status"></p>
+    </form>
+</section>
+
+@section Scripts {
+    <script src="~/js/app.js" asp-append-version="true"></script>
+}
